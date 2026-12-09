@@ -11,7 +11,13 @@
     <title>Le Ngoc Thanh Truc | Portfolio</title>
     <meta
       name="description"
-      content="Le Ngoc Thanh Truc のポートフォリオ。デザインを中心としたプロジェクトを紹介します。"
+      content="Le Ngoc Thanh Truc のポートフォリオ。デザインとコーディングで制作したWebサイト、ゲーム、ブランディング、グラフィック作品を紹介します。"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Le Ngoc Thanh Truc | Portfolio" />
+    <meta
+      property="og:description"
+      content="デザインとITを学ぶ学生のポートフォリオ。Webサイト、ゲーム、ブランディング、グラフィック作品を紹介します。"
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -47,6 +53,8 @@
       }
       html {
         height: 100%;
+        -webkit-text-size-adjust: 100%;
+        text-size-adjust: 100%;
       }
       body {
         margin: 0;
@@ -231,90 +239,80 @@
         opacity: 0.35;
       }
 
+      /* Hero: nói rõ ngay "mình là ai, làm gì" cho người lần đầu vào */
+      .hero-inner {
+        position: relative;
+        z-index: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        width: 100%;
+        max-width: 720px;
+        padding: 1.5rem 1.6rem;
+      }
+      .hero-kicker {
+        font-family: "Hiragino Sans",
+          "Noto Sans JP",
+          -apple-system,
+          sans-serif;
+        font-size: 0.9rem;
+        letter-spacing: 0.22em;
+        margin: 0 0 0.3rem;
+        opacity: 0.65;
+      }
       .hero-word {
         position: relative;
         z-index: 1;
         text-align: center;
         font-size: clamp(2.6rem, 9vw, 6rem);
         letter-spacing: 0.12em;
-
         color: var(--accent);
         opacity: 0.85;
-        margin: 0 0 2.2rem;
+        margin: 0 0 1.1rem;
         font-family: "Cormorant Upright", serif;
       }
-      .hero-foot {
-        position: relative;
-        z-index: 1;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        flex-wrap: wrap;
-        gap: 1.4rem;
-      }
-      .hero-id {
-        position: absolute;
-        z-index: 1;
-        left: 1.8rem;
-        bottom: calc(2.2rem + env(safe-area-inset-bottom, 0px));
-        text-align: left;
-      }
-      .hero-id .name {
-        font-size: 1.15rem;
-        font-weight: 600;
-        margin: 0 0 0.3rem;
-        font-family: "Cormorant Upright", serif;
-      }
-      .hero-id .line {
-        font-family:
-          "Hiragino Sans",
+      .hero-role {
+        font-family: "Hiragino Sans",
           "Noto Sans JP",
           -apple-system,
           sans-serif;
-        font-size: 0.82rem;
-        color: var(--ink);
-        opacity: 0.6;
+        font-size: 1.05rem;
+        font-weight: 600;
         line-height: 1.6;
-        margin: 0;
+        margin: 0 0 0.6rem;
+        max-width: none;
       }
-      /* lời nhắn nhỏ: một dòng, góc dưới bên phải (đối xứng với tên bên trái) */
-      .hero-note {
-        position: absolute;
-        z-index: 1;
-        right: 1.8rem;
-        bottom: calc(2.2rem + env(safe-area-inset-bottom, 0px));
-        margin: 0;
-        white-space: nowrap;
-        text-align: right;
-        font-family:
-          "Hiragino Sans",
+      .hero-lead {
+        font-family: "Hiragino Sans",
+          "Noto Sans JP",
+          -apple-system,
+          sans-serif;
+        font-size: 0.92rem;
+        line-height: 1.9;
+        opacity: 0.75;
+        max-width: 34em;
+        margin: 0 0 1.2rem;
+      }
+      .hero-tags {
+        list-style: none;
+        padding: 0;
+        margin: 0 0 1.8rem;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 0.5rem;
+      }
+      .hero-tags li {
+        font-family: "Hiragino Sans",
           "Noto Sans JP",
           -apple-system,
           sans-serif;
         font-size: 0.78rem;
-        letter-spacing: 0.06em;
-        line-height: 1.6;
-        color: var(--ink);
-        opacity: 0.6;
-      }
-      /* điện thoại: đặt ngay dưới 3 nút, căn giữa, vẫn một dòng */
-      @media (max-width: 760px) {
-        .hero-note {
-          position: relative;
-          right: auto;
-          bottom: auto;
-          margin: 1.4rem 0 0;
-          padding: 0 1rem;
-          text-align: center;
-          font-size: 0.7rem;
-          letter-spacing: 0.02em;
-        }
-      }
-      @media (max-width: 360px) {
-        .hero-note {
-          font-size: 0.62rem;
-          letter-spacing: 0;
-        }
+        padding: 0.3rem 0.85rem;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.55);
       }
       .hero-nav {
         display: flex;
@@ -323,13 +321,13 @@
         justify-content: center;
       }
       .hero-nav button {
-        font-family:
-          "Hiragino Sans",
+        font-family: "Hiragino Sans",
           "Noto Sans JP",
           -apple-system,
           sans-serif;
-        font-size: 0.88rem;
-        padding: 0.6rem 1.3rem;
+        font-size: 0.9rem;
+        min-height: 44px;
+        padding: 0.6rem 1.4rem;
         background: var(--paper);
         color: var(--ink);
         border: 1px solid var(--line);
@@ -340,14 +338,36 @@
           color 0.18s ease,
           border-color 0.18s ease;
       }
+      .hero-nav button.primary {
+        background: var(--accent);
+        border-color: var(--accent);
+        color: var(--paper);
+        font-weight: 600;
+      }
       .hero-nav button:hover,
       .hero-nav button:focus-visible {
         border-color: var(--accent);
         color: var(--accent);
       }
+      .hero-nav button.primary:hover,
+      .hero-nav button.primary:focus-visible {
+        background: var(--ink);
+        border-color: var(--ink);
+        color: var(--paper);
+      }
       .hero-nav button:focus-visible {
         outline: 2px solid var(--accent);
         outline-offset: 2px;
+      }
+      .hero-scroll {
+        font-family: "Hiragino Sans",
+          "Noto Sans JP",
+          -apple-system,
+          sans-serif;
+        font-size: 0.7rem;
+        letter-spacing: 0.24em;
+        opacity: 0.55;
+        margin: 1.8rem 0 0;
       }
 
       /* ---------- Chữ dùng chung ---------- */
@@ -475,6 +495,38 @@
         opacity: 0.75;
         margin: 0 0 1.2rem;
       }
+      .hello-sub {
+        position: relative;
+        z-index: 1;
+        font-size: 0.8rem;
+        opacity: 0.6;
+        margin: -1rem 0 1.2rem;
+      }
+      /* "できること": giúp người lạ hiểu ngay mình làm được gì */
+      .can-do {
+        margin-top: 1.4rem;
+      }
+      .can-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        font-family: "Hiragino Sans",
+          "Noto Sans JP",
+          -apple-system,
+          sans-serif;
+        font-size: 0.88rem;
+        line-height: 1.7;
+      }
+      .can-list li {
+        padding: 0.45rem 0;
+        border-bottom: 1px solid var(--line);
+      }
+      .can-list strong {
+        display: block;
+        color: var(--accent);
+        font-size: 0.82rem;
+        font-weight: 600;
+      }
       /* ---------- Skills (phần About) ---------- */
       .skills {
         margin-top: 1.8rem;
@@ -548,6 +600,51 @@
         margin-left: auto;
         margin-right: auto;
       }
+      .work-lead {
+        margin: 0 auto 1.4rem;
+        font-size: 0.92rem;
+        opacity: 0.8;
+      }
+      .work-index {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        text-align: left;
+      }
+      .work-index button {
+        width: 100%;
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 1rem;
+        min-height: 48px;
+        padding: 0.7rem 0.2rem;
+        background: none;
+        border: none;
+        border-bottom: 1px solid var(--line);
+        color: var(--ink);
+        font-family: "Hiragino Sans",
+          "Noto Sans JP",
+          -apple-system,
+          sans-serif;
+        font-size: 1rem;
+        text-align: left;
+        cursor: pointer;
+      }
+      .work-index button em {
+        font-style: normal;
+        font-size: 0.78rem;
+        color: var(--accent);
+        white-space: nowrap;
+      }
+      .work-index button:hover,
+      .work-index button:focus-visible {
+        color: var(--accent);
+      }
+      .work-index button:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 2px;
+      }
 
       /* Mỗi project không tạo khối riêng: các card (bìa + chi tiết) là anh em trong <main> để xếp chồng */
       .proj {
@@ -615,6 +712,17 @@
         font-weight: 700;
         opacity: 0.3;
         margin: 0 0 0.2rem;
+      }
+      .proj-kind {
+        font-family: "Hiragino Sans",
+          "Noto Sans JP",
+          -apple-system,
+          sans-serif;
+        font-size: 0.74rem;
+        letter-spacing: 0.1em;
+        color: var(--accent-soft);
+        opacity: 0.85;
+        margin: 0 0 0.5rem;
       }
       .proj-title {
         font-size: clamp(1.9rem, 4.5vw, 2.6rem);
@@ -1058,12 +1166,207 @@
           -apple-system,
           sans-serif;
         display: flex;
+        flex-wrap: wrap;
         gap: 0.6rem;
         padding: 0.6rem 0;
+        overflow-wrap: anywhere;
       }
       .contact-item span:first-child {
         color: var(--accent);
         min-width: 5.5rem;
+      }
+
+      /* ======================================================
+         Điện thoại (<= 760px): bỏ hiệu ứng "card xếp chồng chiều cao cố định".
+         Mỗi phần tự cao theo nội dung → không còn chữ/ảnh bị cắt hay phải cuộn lồng nhau.
+         ====================================================== */
+      @media (max-width: 760px) {
+        .card,
+        .proj-cover,
+        .proj-detail,
+        #hero {
+          position: relative;
+          top: auto;
+          height: auto;
+          min-height: 0;
+          transform: none;
+          box-shadow: none;
+          border-radius: 0;
+          overflow: visible;
+        }
+        #hero {
+          min-height: var(--card-h);
+          overflow: hidden;
+        }
+        #about,
+        #contact {
+          min-height: var(--card-h);
+        }
+        .card {
+          padding: 2.2rem 1.4rem;
+        }
+        .side-label {
+          display: none;
+        }
+
+        /* Hero */
+        .hero-inner {
+          padding: 1.5rem 1.3rem 2rem;
+        }
+        .hero-lead {
+          font-size: 0.88rem;
+        }
+        .hero-nav {
+          width: 100%;
+          flex-direction: column;
+          align-items: stretch;
+          max-width: 320px;
+        }
+        .blob.b1 {
+          width: 70vw;
+          height: 70vw;
+        }
+        .blob.b2 {
+          width: 55vw;
+          height: 55vw;
+        }
+        .blob.b3 {
+          width: 48vw;
+          height: 48vw;
+        }
+        .blob.b4 {
+          width: 40vw;
+          height: 40vw;
+        }
+
+        /* About */
+        .hello-ghost {
+          top: -1.8rem;
+        }
+
+        /* Bìa có ảnh: ảnh trên, chữ dưới, cao theo nội dung */
+        .proj-cover.has-img {
+          grid-template-columns: 1fr;
+          grid-template-rows: auto auto;
+        }
+        .proj-cover.has-img .proj-cover-img {
+          height: 62vw;
+          min-height: 200px;
+          max-height: 380px;
+        }
+        .proj-cover.has-img .proj-cover-text {
+          padding: 1.6rem 1.4rem 2.4rem;
+          overflow: visible;
+        }
+
+        /* Bìa Naimu / Poster: ảnh ngang nên xếp ảnh trên – chữ dưới để không bị cắt */
+        .proj-cover.naimu {
+          display: block;
+        }
+        .proj-cover.naimu .proj-cover-img {
+          position: relative;
+          inset: auto;
+          aspect-ratio: 3 / 2;
+        }
+        .proj-cover.naimu .proj-cover-img::after {
+          background: linear-gradient(
+            0deg,
+            rgba(0, 0, 0, 0.35) 0%,
+            rgba(0, 0, 0, 0) 45%
+          );
+        }
+        .proj-cover.naimu .proj-cover-text {
+          max-height: none;
+          overflow: visible;
+          padding: 1.6rem 1.4rem 2.4rem;
+        }
+        .proj-cover.poster .proj-cover-img {
+          aspect-ratio: 16 / 9;
+        }
+        .proj-index {
+          font-size: 1.8rem;
+        }
+        .proj-desc {
+          max-width: none;
+        }
+
+        /* Chi tiết dự án: chữ trước, ảnh xếp dọc, ảnh luôn hiện đủ */
+        .proj-detail.has-gallery {
+          display: block;
+          margin-bottom: 0;
+          overflow: visible;
+        }
+        .proj-detail-concept {
+          max-height: none;
+          overflow: visible;
+          padding: 1.8rem 1.4rem 1rem;
+        }
+        .proj-gallery:not(.stack):not(.single) {
+          grid-template-columns: 1fr;
+          grid-template-rows: none;
+          grid-auto-rows: auto;
+          gap: 14px;
+          padding: 0 1.4rem 2.4rem;
+        }
+        .gallery-item.g1,
+        .gallery-item.g2,
+        .gallery-item.g3 {
+          grid-column: 1;
+          grid-row: auto;
+        }
+        .proj-gallery:not(.stack):not(.single) .gallery-item {
+          overflow: hidden;
+        }
+        .proj-gallery:not(.stack):not(.single) .gallery-item img {
+          height: auto;
+        }
+        .proj-gallery.stack {
+          padding: 0 1.4rem 2.4rem;
+        }
+        .proj-gallery.stack .gallery-item img {
+          width: 100%;
+          height: auto;
+        }
+        .proj-gallery.single {
+          padding: 1rem 1rem 2rem;
+        }
+        .proj-gallery.single .gallery-item img {
+          width: 100%;
+          max-height: none;
+        }
+        .proj-gallery.single .ux-link {
+          font-size: 0.9rem;
+        }
+        .lightbox {
+          padding: 0.6rem;
+        }
+
+        /* Contact: nhãn trên, giá trị dưới để địa chỉ email dài không bị vỡ dòng */
+        .contact-item {
+          flex-direction: column;
+          gap: 0.1rem;
+        }
+        .contact-item span:first-child {
+          min-width: 0;
+          font-size: 0.8rem;
+        }
+        .work-intro {
+          min-height: 0;
+        }
+      }
+      @media (max-width: 480px) {
+        .topbar nav button {
+          min-height: 36px;
+        }
+      }
+      @media (max-width: 380px) {
+        .mark {
+          font-size: 0.8rem;
+        }
+        nav button {
+          padding: 0.4rem 0.4rem;
+          font-size: 0.7rem;
+        }
       }
     </style>
   </head>
@@ -1088,20 +1391,27 @@
           <div class="blob b3"></div>
           <div class="blob b4"></div>
         </div>
-        <p class="hero-word">PORTFOLIO</p>
-        <div class="hero-foot">
+        <div class="hero-inner">
+          <p class="hero-kicker">LE NGOC THANH TRUC</p>
+          <p class="hero-word">PORTFOLIO</p>
+          <p class="hero-role">デザインとITを学ぶ学生｜デジタルクリエイター</p>
+          <p class="hero-lead">
+            デザインとコーディングで、使いやすく心地よいWebサイトやゲームをつくっています。このサイトでは、これまでの作品をまとめて紹介しています。
+          </p>
+          <ul class="hero-tags">
+            <li>Webデザイン</li>
+            <li>コーディング</li>
+            <li>ゲーム開発</li>
+            <li>グラフィック</li>
+          </ul>
           <div class="hero-nav">
+            <button type="button" class="primary" data-page="work">
+              my work
+            </button>
             <button type="button" data-page="about">About</button>
-            <button type="button" data-page="work">My Work</button>
             <button type="button" data-page="contact">Contact</button>
           </div>
-        </div>
-        <p class="hero-note">
-          最適な表示のため、パソコンでのご覧をおすすめします。
-        </p>
-        <div class="hero-id">
-          <p class="name">LE NGOC THANH TRUC</p>
-          <p class="line">Design</p>
+          <p class="hero-scroll">SCROLL ↓</p>
         </div>
       </section>
 
@@ -1110,11 +1420,27 @@
         <div class="hello-wrap">
           <p class="hello-ghost">Xin Chào!</p>
           <h1 class="hello-title">Xin Chào!</h1>
+          <p class="hello-sub">（ベトナム語の「こんにちは」です）</p>
           <p class="im">Le Ngoc Thanh Truc</p>
           <p class="role-line">デザインとITを学ぶ学生｜デジタルクリエイター</p>
           <p>
             好奇心から生まれる「やってみたい」を大切にしています。デザインを中心に、ITやテクノロジー、写真など、興味を持ったことを自由に学び、組み合わせながら、新しいアイデアを形にしてきました。人の気持ちに寄り添いながら、見た目だけでなく、使いやすさまで考えたデザインを目指しています。
           </p>
+          <div class="can-do">
+            <p class="skills-label">できること</p>
+            <ul class="can-list">
+              <li>
+                <strong>UI/UXデザイン</strong>画面設計・UXフローの作成
+              </li>
+              <li>
+                <strong>コーディング</strong>HTML / CSS /
+                JavaScriptでのWebサイト・ゲーム制作
+              </li>
+              <li>
+                <strong>グラフィック</strong>ロゴ・ポスター・ブランドデザイン
+              </li>
+            </ul>
+          </div>
           <div class="skills">
             <p class="skills-label">スキル</p>
             <ul class="skill-list">
@@ -1165,12 +1491,42 @@
           <p class="eyebrow">プロジェクト</p>
           <h1>代表的なプロジェクト</h1>
           <hr class="divider" />
+          <p class="work-lead">
+            Webサイト、ゲーム、ブランディング、グラフィックの作品を紹介します。作品名を選ぶと、その作品へ移動します。
+          </p>
+          <ul class="work-index">
+            <li>
+              <button type="button" data-page="p-floral">
+                Floral Joy Shop<em>Webサイト・UI/UX</em>
+              </button>
+            </li>
+            <li>
+              <button type="button" data-page="p-hotpot">
+                火鍋の店<em>ゲーム開発</em>
+              </button>
+            </li>
+            <li>
+              <button type="button" data-page="p-naimun">
+                ナイムン店<em>ブランディング</em>
+              </button>
+            </li>
+            <li>
+              <button type="button" data-page="p-beer">
+                Craft Beer<em>ロゴデザイン</em>
+              </button>
+            </li>
+            <li>
+              <button type="button" data-page="p-poster">
+                Poster<em>ポスター</em>
+              </button>
+            </li>
+          </ul>
         </div>
       </section>
 
       <!-- Project 1: Floral joy shop -->
       <article class="proj">
-        <div class="proj-cover has-img">
+        <div class="proj-cover has-img" id="p-floral">
           <span class="side-label">PROJECT&nbsp;|&nbsp;P/01</span>
           <div class="proj-cover-img">
             <img
@@ -1182,6 +1538,7 @@
           </div>
           <div class="proj-cover-text">
             <p class="proj-index">/01</p>
+            <p class="proj-kind">Webサイト｜UI/UX</p>
             <h2 class="proj-title">Floral Joy Shop</h2>
             <p class="proj-desc">
               季節の花々と個性あふれる花束を通して、大切な人へ「よろこび」を届けるフラワーショップ。花を贈る人、受け取る人、そのどちらにも心温まる体験を提供することをコンセプトとしています。
@@ -1277,7 +1634,7 @@
 
       <!-- Project 1b: 火鍋の店 (Hot-Pot Game) -->
       <article class="proj">
-        <div class="proj-cover has-img half-bg">
+        <div class="proj-cover has-img half-bg" id="p-hotpot">
           <span class="side-label">PROJECT&nbsp;|&nbsp;P/03</span>
           <div class="proj-cover-img">
             <img
@@ -1289,6 +1646,7 @@
           </div>
           <div class="proj-cover-text">
             <p class="proj-index">/03</p>
+            <p class="proj-kind">ゲーム開発</p>
             <h2 class="proj-title">火鍋の店</h2>
             <p class="proj-tagline">
               仕入れから会計まで、火鍋店を経営する<span style="white-space: nowrap">2D接客ゲーム</span>
@@ -1353,7 +1711,11 @@
 
       <!-- Project 2: ナイムン店 -->
       <article class="proj">
-        <div class="proj-cover alt naimu" style="background: #173b4a">
+        <div
+          class="proj-cover alt naimu"
+          id="p-naimun"
+          style="background: #173b4a"
+        >
           <span class="side-label">PROJECT&nbsp;|&nbsp;P/04</span>
           <div class="proj-cover-img">
             <img
@@ -1365,6 +1727,7 @@
           </div>
           <div class="proj-cover-text">
             <p class="proj-index">/04</p>
+            <p class="proj-kind">ブランディング｜ポップアップストア</p>
             <h2 class="proj-title">ナイムン店</h2>
             <p class="proj-tagline">沖縄のドライフルーツ</p>
             <p class="proj-desc">
@@ -1376,7 +1739,7 @@
 
       <!-- Project 3: craft beer -->
       <article class="proj">
-        <div class="proj-cover alt has-img">
+        <div class="proj-cover alt has-img" id="p-beer">
           <span class="side-label">PROJECT&nbsp;|&nbsp;P/05</span>
           <div class="proj-cover-img">
             <img
@@ -1388,6 +1751,7 @@
           </div>
           <div class="proj-cover-text">
             <p class="proj-index">/05</p>
+            <p class="proj-kind">ロゴデザイン</p>
             <h2 class="proj-title">Craft Beer</h2>
             <p class="proj-tagline">今日の疲れを、月明かりと一杯で。</p>
             <p class="proj-desc">
@@ -1399,7 +1763,7 @@
 
       <!-- Project 4: poster -->
       <article class="proj">
-        <div class="proj-cover alt naimu poster">
+        <div class="proj-cover alt naimu poster" id="p-poster">
           <span class="side-label">PROJECT&nbsp;|&nbsp;P/06</span>
           <div class="proj-cover-img">
             <img
@@ -1411,6 +1775,7 @@
           </div>
           <div class="proj-cover-text">
             <p class="proj-index">/06</p>
+            <p class="proj-kind">ポスター</p>
             <h2 class="proj-title">Poster</h2>
             <p class="proj-desc">
               今回のポスター展のテーマは「オノマトペ」で、季節の思い出を表現することでした。私たちはその中から夏を題材に選びました。<br />日本の夏といえば花火が思い浮かびます。夜空を見上げる少女の姿を通して、「日常の中にある小さな幸せや一瞬の輝きを大切にしてほしい」というメッセージを表現しています。その儚い瞬間も心に刻むことで、永遠の思い出になると考えました。ポスターを通して、あなた自身の大切な「夏の一瞬」を見つけてもらえれば嬉しいです。
@@ -1469,7 +1834,17 @@
 
       /* Vị trí cuộn để một card vừa "dính" vào dưới thanh menu.
      Card đang dính có vị trí hiển thị cố định, nên tính từ tổng chiều cao các card phía trước. */
+      const flowMq = window.matchMedia("(max-width: 760px)");
       function scrollTargetFor(target) {
+        /* Điện thoại: các phần xếp nối tiếp bình thường, chỉ cần lấy vị trí thật */
+        if (flowMq.matches) {
+          return Math.max(
+            0,
+            target.getBoundingClientRect().top +
+              window.scrollY -
+              topbar.offsetHeight,
+          );
+        }
         let y = main.getBoundingClientRect().top + window.scrollY;
         for (const c of allCards()) {
           if (c === target) break;
